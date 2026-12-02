@@ -24,13 +24,6 @@ class Libro(BaseModel):
     equipo: str
 
 
-# Datos para cambiar solo una parte: todos son opcionales
-class CambiosLibro(BaseModel):
-    titulo: str | None = None
-    autor: str | None = None
-    equipo: str | None = None
-
-
 def buscar_libro(libro_id):
     for libro in libros:
         if libro["id"] == libro_id:
@@ -76,18 +69,6 @@ def reemplazar_libro(libro_id: int, datos: Libro):
     libro["titulo"] = datos.titulo
     libro["autor"] = datos.autor
     libro["equipo"] = datos.equipo
-    return libro
-
-
-@app.patch("/libros/{libro_id}")
-def modificar_libro(libro_id: int, cambios: CambiosLibro):
-    libro = buscar_libro(libro_id)
-    if cambios.titulo is not None:
-        libro["titulo"] = cambios.titulo
-    if cambios.autor is not None:
-        libro["autor"] = cambios.autor
-    if cambios.equipo is not None:
-        libro["equipo"] = cambios.equipo
     return libro
 
 

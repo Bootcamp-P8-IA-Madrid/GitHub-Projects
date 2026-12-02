@@ -1,5 +1,7 @@
 # Probar una API con Postman
 
+Postman es un programa para enviar peticiones a una API y ver qué responde, sin escribir código. Sirve para probar los endpoints, guardar las peticiones y compartirlas con el equipo.
+
 Vamos a usar la Biblioteca de la Clase: en la carpeta `api` hay una API pequeña con algunos de los libros que recomendasteis.
 
 ## 1. Instalar Postman
@@ -100,18 +102,6 @@ PUT http://127.0.0.1:8000/libros/7
 }
 ```
 
-Cambiar solo un campo:
-
-```
-PATCH http://127.0.0.1:8000/libros/7
-```
-
-```json
-{
-  "titulo": "El Hobbit, edición ilustrada"
-}
-```
-
 Borrar. Responde 204 y no devuelve nada:
 
 ```
@@ -129,7 +119,6 @@ DELETE http://127.0.0.1:8000/libros/7
 | PUT | no | sí |
 | DELETE | no | sí |
 | POST | no | no |
-| PATCH | no | depende |
 
 Compruébalo:
 
